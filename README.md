@@ -9,9 +9,19 @@ Ein M5Stack Air Quality Kit misst in meinem Zimmer CO₂, Feinstaub, VOC, NOx, T
 | Ordner | Inhalt |
 | --- | --- |
 | [`app/`](app/) | Windows-App **AirQ Live** (C#, WPF, .NET 8), Version 1.3.2 vom 28.10.2026, mit automatischen Selbsttests |
-| [`firmware/`](firmware/) | Angepasste Gerätefirmware 0.3.3 für das M5Stack Air Quality Kit (ESP32-S3, PlatformIO) |
+| [`firmware/`](firmware/) | Angepasste Gerätefirmware 0.3.4-sen55-diag für das M5Stack Air Quality Kit (ESP32-S3, PlatformIO) |
 
 Messdaten aus meinem Zimmer sind bewusst **nicht** enthalten. Ein Beispiel der seriellen Ausgabe liegt in [`app/docs/captured-serial-sample.txt`](app/docs/captured-serial-sample.txt).
+
+## Bilder
+
+| Windows-App: Übersicht (Entwicklungsstand 22.09.2026) | Raum-KI mit lokalem Sprachmodell (Version 1.1, 03.10.2026) |
+| --- | --- |
+| ![AirQ Live: Live-Werte, Verlauf und alle vier Partikelgrössen](docs/bilder/app-dashboard-2026-09-22.png) | ![AirQ Live: Raum-KI-Seite mit Beispielfragen](docs/bilder/app-raum-ki-2026-10-03.png) |
+
+![Entwurf der Gerätemenüs für das E-Ink-Display](docs/bilder/firmware-menues-entwurf.png)
+
+*Entwurf der Gerätemenüs für das E-Ink-Display (16.09.2026, Beispielwerte).* Die Bilder zeigen frühere Stände; die aktuelle Version 1.3.2 hat eine überarbeitete Oberfläche. Im Raum-KI-Bild habe ich Raumangabe und Messumfang unkenntlich gemacht.
 
 ## So arbeiten die Teile zusammen
 
@@ -33,6 +43,15 @@ Ich unterscheide dabei vier Dinge, die oft alle «KI» genannt werden:
 4. **Sprachmodell:** Qwen3.5-4B formuliert auf Wunsch eine Tagesdeutung mit möglichen Erklärungen. Uhrzeiten und Messwerte setzt die App aus festen Belegen ein; Antworten mit erfundenen Zahlen werden verworfen. Das Modell wird nicht mit meinen Daten nachtrainiert und läuft komplett offline auf `127.0.0.1`.
 
 Details: [`app/PRAXISPROJEKT.md`](app/PRAXISPROJEKT.md) und [`app/README.md`](app/README.md).
+
+## Fertige Dateien zum Ausprobieren
+
+Unter [Releases](https://github.com/meko0706/Airq/releases) liegen fertige Dateien, damit man nichts selbst bauen muss:
+
+- **`AirQ-Live-1.3.2-Windows-x64.zip`**: eigenständige Windows-App, .NET muss nicht installiert sein. Entpacken und `START-AIRQ-LIVE.cmd` starten; ohne Gerät `App\AirQLive.exe --no-connect`. Die exe ist nicht signiert, Windows SmartScreen kann deshalb warnen.
+- **`AirQ-Firmware-0.3.4-sen55-diag.zip`**: fertig gebaute Firmware mit Flash-Adressen, falls das Gerät noch die Originalfirmware hat.
+
+Beide Pakete enthalten eine `SHA256.txt` mit Prüfsummen und die Lizenzhinweise.
 
 ## Nachbauen
 
