@@ -1,0 +1,22 @@
+# Build-Ausgaben
+bin/
+obj/
+.vs/
+*.user
+app/Release/
+
+# Firmware
+.pio/
+.vscode/
+node_modules/
+
+# Werkzeug- und Notizordner
+.ua/
+.obsidian/
+
+# Messdaten und lokale Auswertungen nicht versehentlich hochladen
+*.csv
+!app/docs/*.csv
+Praxisprojekt/
+ki-auswertungen/
+*.gguf

@@ -1,0 +1,9 @@
+AirQ Live uses resources adapted from MacWpfTheme.
+Project: https://github.com/xiaofeiyuciwei/MacWpfTheme
+Pinned source commit: c8472d5c083a8b472aab33a7a863a8f5a2b06c59
+Retrieved: 2026-10-27
+Upstream files in Themes/MacWpf: Colors.Dark.xaml, Typography.xaml, Core.xaml, Controls.xaml.
+Those files retain upstream content. AirQ applies its own resource mappings and layout.
+Copyright (c) 2026 MacWpfTheme contributors
+License: MIT; see MacWpfTheme-LICENSE.txt.
+AirQ Live and MacWpfTheme are not affiliated with Apple.

@@ -1,0 +1,115 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Explicit text colours keep popup text independent of the application's implicit TextBlock style. -->
+    <Style x:Key="AirQCalendarHeaderButton" TargetType="Button">
+        <Setter Property="Foreground" Value="#F5F5F7"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Padding" Value="7,5"/>
+        <Setter Property="MinHeight" Value="32"/>
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+            <Border x:Name="Surface" Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                <TextBlock x:Name="Caption" Text="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" FontSize="13" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Background" Value="#363638"/></Trigger>
+                <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Caption" Property="Opacity" Value="0.35"/></Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate></Setter.Value></Setter>
+    </Style>
+
+    <Style x:Key="AirQCalendarDay" TargetType="CalendarDayButton">
+        <Setter Property="Foreground" Value="#F5F5F7"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="MinWidth" Value="33"/>
+        <Setter Property="MinHeight" Value="31"/>
+        <Setter Property="Margin" Value="1"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CalendarDayButton">
+            <Border x:Name="Surface" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="7">
+                <TextBlock x:Name="Caption" Text="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsInactive" Value="True"><Setter TargetName="Caption" Property="Foreground" Value="#73869F"/></Trigger>
+                <Trigger Property="IsToday" Value="True"><Setter TargetName="Surface" Property="BorderBrush" Value="#0A84FF"/></Trigger>
+                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Background" Value="#363638"/></Trigger>
+                <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Surface" Property="Background" Value="#1A304D"/></Trigger>
+                <Trigger Property="IsSelected" Value="True"><Setter TargetName="Surface" Property="Background" Value="#1A304D"/><Setter TargetName="Caption" Property="Foreground" Value="#0A84FF"/><Setter TargetName="Caption" Property="FontWeight" Value="SemiBold"/></Trigger>
+                <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Surface" Property="BorderBrush" Value="#F5F5F7"/></Trigger>
+                <Trigger Property="IsBlackedOut" Value="True"><Setter TargetName="Caption" Property="Opacity" Value="0.35"/><Setter TargetName="Caption" Property="TextDecorations" Value="Strikethrough"/></Trigger>
+                <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Surface" Property="Opacity" Value="0.35"/></Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate></Setter.Value></Setter>
+    </Style>
+
+    <Style x:Key="AirQCalendarMonth" TargetType="CalendarButton">
+        <Setter Property="Foreground" Value="#F5F5F7"/>
+        <Setter Property="MinWidth" Value="56"/>
+        <Setter Property="MinHeight" Value="50"/>
+        <Setter Property="Margin" Value="2"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CalendarButton">
+            <Border x:Name="Surface" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" CornerRadius="7" Padding="3">
+                <TextBlock x:Name="Caption" Text="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsInactive" Value="True"><Setter TargetName="Caption" Property="Foreground" Value="#73869F"/></Trigger>
+                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Background" Value="#363638"/></Trigger>
+                <Trigger Property="HasSelectedDays" Value="True"><Setter TargetName="Surface" Property="Background" Value="#1A304D"/><Setter TargetName="Surface" Property="BorderBrush" Value="#0A84FF"/></Trigger>
+                <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Surface" Property="BorderBrush" Value="#F5F5F7"/></Trigger>
+                <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Surface" Property="Opacity" Value="0.35"/></Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate></Setter.Value></Setter>
+    </Style>
+
+    <Style x:Key="AirQCalendarItem" TargetType="CalendarItem">
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CalendarItem">
+            <ControlTemplate.Resources>
+                <DataTemplate x:Key="{x:Static CalendarItem.DayTitleTemplateResourceKey}">
+                    <TextBlock Text="{Binding}" Foreground="#AEAEB2" FontSize="11" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,7"/>
+                </DataTemplate>
+            </ControlTemplate.Resources>
+            <Grid x:Name="PART_Root">
+                <Border Background="#262628" BorderBrush="#414143" BorderThickness="1" CornerRadius="10" Padding="9">
+                    <Grid>
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                        <Grid Margin="0,0,0,4">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="34"/><ColumnDefinition Width="*"/><ColumnDefinition Width="34"/></Grid.ColumnDefinitions>
+                            <Button x:Name="PART_PreviousButton" Content="‹" Style="{StaticResource AirQCalendarHeaderButton}" AutomationProperties.Name="Vorheriger Zeitraum"/>
+                            <Button x:Name="PART_HeaderButton" Grid.Column="1" Style="{StaticResource AirQCalendarHeaderButton}" ToolTip="Monat oder Jahr wählen"/>
+                            <Button x:Name="PART_NextButton" Grid.Column="2" Content="›" Style="{StaticResource AirQCalendarHeaderButton}" AutomationProperties.Name="Nächster Zeitraum"/>
+                        </Grid>
+                        <Grid x:Name="PART_MonthView" Grid.Row="1">
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                        </Grid>
+                        <Grid x:Name="PART_YearView" Grid.Row="1" Visibility="Hidden">
+                            <Grid.RowDefinitions><RowDefinition/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                        </Grid>
+                    </Grid>
+                </Border>
+                <Border x:Name="PART_DisabledVisual" Background="#80090F18" CornerRadius="10" Visibility="Collapsed" IsHitTestVisible="False"/>
+            </Grid>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsEnabled" Value="False"><Setter TargetName="PART_DisabledVisual" Property="Visibility" Value="Visible"/></Trigger>
+                <DataTrigger Binding="{Binding DisplayMode, RelativeSource={RelativeSource AncestorType=Calendar}}" Value="Year"><Setter TargetName="PART_MonthView" Property="Visibility" Value="Hidden"/><Setter TargetName="PART_YearView" Property="Visibility" Value="Visible"/></DataTrigger>
+                <DataTrigger Binding="{Binding DisplayMode, RelativeSource={RelativeSource AncestorType=Calendar}}" Value="Decade"><Setter TargetName="PART_MonthView" Property="Visibility" Value="Hidden"/><Setter TargetName="PART_YearView" Property="Visibility" Value="Visible"/></DataTrigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate></Setter.Value></Setter>
+    </Style>
+
+    <Style x:Key="AirQCalendarStyle" TargetType="Calendar">
+        <Setter Property="Foreground" Value="#F5F5F7"/>
+        <Setter Property="Background" Value="#262628"/>
+        <Setter Property="CalendarDayButtonStyle" Value="{StaticResource AirQCalendarDay}"/>
+        <Setter Property="CalendarButtonStyle" Value="{StaticResource AirQCalendarMonth}"/>
+        <Setter Property="CalendarItemStyle" Value="{StaticResource AirQCalendarItem}"/>
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Calendar">
+            <StackPanel x:Name="PART_Root" HorizontalAlignment="Center"><CalendarItem x:Name="PART_CalendarItem" Style="{TemplateBinding CalendarItemStyle}"/></StackPanel>
+        </ControlTemplate></Setter.Value></Setter>
+    </Style>
+</ResourceDictionary>
+

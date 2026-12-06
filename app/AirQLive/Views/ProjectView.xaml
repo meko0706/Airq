@@ -1,0 +1,220 @@
+<UserControl x:Class="AirQLive.Views.ProjectView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="clr-namespace:AirQLive.Controls" Background="Transparent" Foreground="{StaticResource TextBrush}">
+    <UserControl.Resources>
+        <Style x:Key="SectionTitle" TargetType="TextBlock" BasedOn="{StaticResource SectionHeading}"><Setter Property="Margin" Value="0,0,0,10"/><Setter Property="TextWrapping" Value="Wrap"/></Style>
+        <Style x:Key="ExplanationLabel" TargetType="TextBlock"><Setter Property="Foreground" Value="{StaticResource TextBrush}"/><Setter Property="FontSize" Value="12"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Margin" Value="0,20,0,7"/></Style>
+        <Style x:Key="MetadataChip" TargetType="Border"><Setter Property="Background" Value="{StaticResource SurfaceBrush}"/><Setter Property="CornerRadius" Value="6"/><Setter Property="Padding" Value="9,5"/><Setter Property="Margin" Value="0,0,8,5"/></Style>
+        <Style x:Key="DayEventItem" TargetType="ListBoxItem">
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="Padding" Value="14,13"/><Setter Property="Margin" Value="0,0,0,4"/><Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem">
+                <Border x:Name="ItemSurface" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" CornerRadius="8" Padding="{TemplateBinding Padding}"><ContentPresenter/></Border>
+                <ControlTemplate.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ItemSurface" Property="Background" Value="{StaticResource CardHoverBrush}"/></Trigger>
+                    <Trigger Property="IsSelected" Value="True"><Setter TargetName="ItemSurface" Property="Background" Value="{StaticResource SubtleBrush}"/><Setter TargetName="ItemSurface" Property="BorderBrush" Value="{StaticResource BorderBrush}"/></Trigger>
+                    <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="ItemSurface" Property="BorderBrush" Value="{StaticResource AccentBrush}"/></Trigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate></Setter.Value></Setter>
+        </Style>
+        <Style x:Key="AnalysisTab" TargetType="TabItem">
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/><Setter Property="Padding" Value="18,8"/><Setter Property="FontSize" Value="12"/><Setter Property="FontWeight" Value="Medium"/><Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TabItem">
+                <Border x:Name="TabSurface" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" CornerRadius="6" Padding="{TemplateBinding Padding}" Margin="1"><ContentPresenter ContentSource="Header" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                <ControlTemplate.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="TabSurface" Property="Background" Value="{StaticResource CardHoverBrush}"/></Trigger>
+                    <Trigger Property="IsSelected" Value="True"><Setter TargetName="TabSurface" Property="Background" Value="{StaticResource CardHoverBrush}"/><Setter TargetName="TabSurface" Property="BorderBrush" Value="{StaticResource BorderBrush}"/><Setter Property="Foreground" Value="{StaticResource TextBrush}"/></Trigger>
+                    <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="TabSurface" Property="BorderBrush" Value="{StaticResource AccentBrush}"/></Trigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate></Setter.Value></Setter>
+        </Style>
+        <Style x:Key="AnalysisTabs" TargetType="TabControl">
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/><Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TabControl">
+                <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <Border HorizontalAlignment="Left" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="9" Padding="3"><TabPanel IsItemsHost="True" KeyboardNavigation.TabIndex="1"/></Border>
+                    <ContentControl Grid.Row="1" Foreground="{StaticResource TextBrush}" Focusable="False" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+                        <ContentPresenter x:Name="PART_SelectedContentHost" ContentSource="SelectedContent" Margin="0,24,0,0"/>
+                    </ContentControl>
+                </Grid>
+            </ControlTemplate></Setter.Value></Setter>
+        </Style>
+    </UserControl.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="28,24,28,34" MaxWidth="1180" HorizontalAlignment="Stretch" DataContext="{Binding Project}">
+            <Grid Margin="0,0,0,24"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="PRAXISPROJEKT" Style="{StaticResource PageEyebrow}"/>
+                    <TextBlock Text="Tagesauswertung" Style="{StaticResource PageTitle}" Margin="0,5,12,5" TextWrapping="Wrap"/>
+                    <TextBlock Text="Verstehen, was sich verändert hat." Style="{StaticResource PageSubtitle}" TextWrapping="Wrap"/>
+                </StackPanel>
+                <Border Grid.Column="1" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="12" Width="48" Height="48" VerticalAlignment="Center"><controls:AppIcon Kind="chart" Width="24" Height="24" Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+            </Grid>
+            <Border Style="{StaticResource Card}" Background="{StaticResource SurfaceBrush}" Padding="16,14,16,10" Margin="0,0,0,18"><StackPanel>
+                <WrapPanel>
+                    <ComboBox ItemsSource="{Binding Series}" SelectedItem="{Binding SelectedSeries}" DisplayMemberPath="DisplayName" Width="210" MinHeight="34" Margin="0,0,12,8" AutomationProperties.Name="Messreihe auswählen" ToolTip="Messreihe auswählen"/>
+                    <Button Command="{Binding PreviousDayCommand}" Style="{StaticResource QuietButton}" Padding="10,8" Margin="0,0,5,8" ToolTip="Voriger Tag" AutomationProperties.Name="Voriger Tag"><controls:AppIcon Kind="previous" Width="17" Height="17"/></Button>
+                    <DatePicker SelectedDate="{Binding SelectedDate}" DisplayDateEnd="{Binding Today, Mode=OneWay}" Language="de-CH" Width="151" MinHeight="34" Margin="0,0,5,8" AutomationProperties.Name="Tag der Auswertung"/>
+                    <Button Command="{Binding NextDayCommand}" Style="{StaticResource QuietButton}" Padding="10,8" Margin="0,0,8,8" ToolTip="Nächster Tag" AutomationProperties.Name="Nächster Tag"><controls:AppIcon Kind="next" Width="17" Height="17"/></Button>
+                    <Button Content="Heute" Command="{Binding TodayCommand}" Style="{StaticResource QuietButton}" Margin="0,0,8,8"/>
+                    <Button Command="{Binding GenerateCommand}" Style="{StaticResource QuietButton}" Margin="0,0,0,8" AutomationProperties.Name="Messwerte aktualisieren"><StackPanel Orientation="Horizontal"><controls:AppIcon Kind="refresh" Width="16" Height="16" Margin="0,0,8,0" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/><TextBlock Text="Messwerte aktualisieren" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/></StackPanel></Button>
+                </WrapPanel>
+                <ProgressBar IsIndeterminate="{Binding IsBusy}" Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibility}}" Height="3" Foreground="{StaticResource AccentBrush}" Background="{StaticResource BorderBrush}" Margin="0,4,0,6" AutomationProperties.Name="Tagesauswertung läuft"/>
+                <TextBlock Text="{Binding Status}" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" FontSize="11"/>
+            </StackPanel></Border>
+            <Border Style="{StaticResource Card}" Padding="24,22" Margin="0,0,0,22"><StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,14"><controls:AppIcon Kind="chart" Width="16" Height="16" Foreground="{StaticResource AccentBrush}" Margin="0,0,8,0"/><TextBlock Text="Messwerte im Überblick" FontSize="12" FontWeight="Medium" Foreground="{StaticResource MutedBrush}"/></StackPanel>
+                <TextBlock Text="{Binding DayAnalysis.Headline, Mode=OneWay, TargetNullValue=Messwerte werden vorbereitet …, FallbackValue=Messwerte werden vorbereitet …}" FontSize="22" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="{StaticResource TextBrush}"/>
+                <TextBlock Text="{Binding DayAnalysis.Summary, Mode=OneWay}" TextWrapping="Wrap" FontSize="14" LineHeight="23" Margin="0,10,0,16"/>
+                <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <Border Style="{StaticResource MetadataChip}" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="0,0,16,0"><TextBlock Text="{Binding AnalysisStand, Mode=OneWay}" FontSize="11" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"/></Border>
+                    <Button Grid.Column="1" Command="{Binding DataContext.ShowAssistantCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" Style="{StaticResource QuietButton}" ToolTip="Besprich die ausgewählte Messreihe und den Tag mit der Raum-KI"><StackPanel Orientation="Horizontal"><controls:AppIcon Kind="sparkles" Width="16" Height="16" Margin="0,0,8,0"/><TextBlock Text="Die Raum-KI fragen"/></StackPanel></Button>
+                </Grid>
+            </StackPanel></Border>
+            <Border Style="{StaticResource Card}" Padding="24,22" Margin="0,0,0,22" AutomationProperties.Name="KI-Tagesdeutung">
+                <StackPanel>
+                    <WrapPanel Margin="0,0,0,10">
+                        <controls:AppIcon Kind="sparkles" Width="20" Height="20" Foreground="{StaticResource AccentBrush}" Margin="0,0,10,0"/>
+                        <TextBlock Text="KI-Tagesdeutung" FontSize="19" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                        <Border Style="{StaticResource MetadataChip}" Margin="12,0,0,0" VerticalAlignment="Center"><TextBlock Text="Lokal auf deinem Laptop" Foreground="{StaticResource MutedBrush}" FontSize="11"/></Border>
+                    </WrapPanel>
+                    <TextBlock Text="Was könnte passiert sein? Die KI schlägt mögliche Erklärungen zu deinen Messwerten vor." TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" LineHeight="21" Margin="0,0,0,12"/>
+                    <TextBlock TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" FontSize="12" LineHeight="20" Margin="0,0,0,14"><Run Text="Messgrundlage: "/><Run Text="{Binding LocalAnalysisSource, Mode=OneWay}" Foreground="{StaticResource TextBrush}"/></TextBlock>
+                    <WrapPanel>
+                        <Button Content="{Binding LocalAnalysisButtonText, Mode=OneWay}" Command="{Binding AnalyzeLocallyCommand}" Style="{StaticResource PrimaryButton}" Margin="0,0,8,10" AutomationProperties.Name="Lokale KI-Tagesdeutung erstellen"/>
+                        <Button Content="Abbrechen" Command="{Binding CancelLocalAnalysisCommand}" Style="{StaticResource QuietButton}" Visibility="{Binding IsLocalAnalysisBusy, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" Margin="0,0,0,10"/>
+                    </WrapPanel>
+                    <ProgressBar IsIndeterminate="True" Visibility="{Binding IsLocalAnalysisBusy, Mode=OneWay, Converter={StaticResource BoolToVisibility}}" Height="3" Foreground="{StaticResource AccentBrush}" Background="{StaticResource BorderBrush}" Margin="0,2,0,12" AutomationProperties.Name="Lokale Tagesdeutung läuft"/>
+                    <TextBlock Text="{Binding LocalAnalysisStatus, Mode=OneWay}" TextWrapping="Wrap" Foreground="{StaticResource AccentBrush}" FontSize="12" LineHeight="20" Margin="0,0,0,16"/>
+                    <TextBox Text="{Binding LocalAnalysisText, Mode=OneWay}" IsReadOnly="True" IsReadOnlyCaretVisible="True" AcceptsReturn="True" TextWrapping="Wrap" TextBlock.LineHeight="25" FontSize="15" Background="Transparent" Foreground="{StaticResource TextBrush}" BorderThickness="0" Padding="0" VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Disabled" Margin="0,0,0,18" AutomationProperties.Name="KI-Tagesdeutung zum Kopieren"/>
+                    <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Padding="0,14,0,0">
+                        <Expander Header="Modell und Erstellungszeit" Foreground="{StaticResource MutedBrush}" AutomationProperties.Name="Details zur KI-Tagesdeutung"><StackPanel Margin="0,12,0,0">
+                            <TextBlock Text="{Binding LocalAnalysisModel, Mode=OneWay}" Foreground="{StaticResource TextBrush}" FontSize="12" TextWrapping="Wrap"/>
+                            <TextBlock Text="{Binding LocalAnalysisStand, Mode=OneWay}" TextWrapping="Wrap" FontSize="12" Margin="0,5,0,0"/>
+                        </StackPanel></Expander>
+                    </Border>
+                </StackPanel>
+            </Border>
+            <TabControl Style="{StaticResource AnalysisTabs}" ItemContainerStyle="{StaticResource AnalysisTab}" AutomationProperties.Name="Ansicht der Tagesauswertung">
+                <TabItem Header="Zeitstrahl"><StackPanel>
+                    <TextBlock Text="Was könnte passiert sein?" Style="{StaticResource SectionTitle}"/>
+                    <TextBlock Text="{Binding DayEventSummary, Mode=OneWay}" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,15"/>
+                    <Border Style="{StaticResource Card}" Padding="0" Margin="0,0,0,20" Visibility="{Binding HasDayEvents, Converter={StaticResource BoolToVisibility}}">
+                    <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition Width="1"/><ColumnDefinition Width="3*"/></Grid.ColumnDefinitions>
+                        <ListBox Grid.Column="0" ItemsSource="{Binding DayAnalysis.Events, Mode=OneWay}" SelectedItem="{Binding SelectedDayEvent}" Visibility="{Binding HasDayEvents, Converter={StaticResource BoolToVisibility}}" Background="Transparent" BorderThickness="0" Padding="7" MaxHeight="540" VerticalAlignment="Top" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto" ItemContainerStyle="{StaticResource DayEventItem}" AutomationProperties.Name="Zeiträume der Tagesauswertung">
+                            <ListBox.ItemTemplate><DataTemplate><StackPanel>
+                                <TextBlock Text="{Binding TimeText}" Foreground="{StaticResource AccentBrush}" FontSize="11" FontWeight="Medium" TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding Title}" TextWrapping="Wrap" FontWeight="Medium" LineHeight="20" Margin="0,6,0,6"/>
+                                <TextBlock Text="{Binding Source}" Foreground="{StaticResource MutedBrush}" FontSize="11" TextWrapping="Wrap"/>
+                            </StackPanel></DataTemplate></ListBox.ItemTemplate>
+                        </ListBox>
+                        <Border Grid.Column="1" Background="{StaticResource BorderBrush}"/>
+                        <Border Grid.Column="2" Visibility="{Binding HasSelectedDayEvent, Converter={StaticResource BoolToVisibility}}" Background="{StaticResource CardBrush}" CornerRadius="0,10,10,0" Padding="22" VerticalAlignment="Top">
+                            <StackPanel DataContext="{Binding SelectedDayEvent}">
+                                <Border Style="{StaticResource MetadataChip}" Background="{StaticResource SubtleBrush}" HorizontalAlignment="Left"><TextBlock Text="{Binding TimeText}" Foreground="{StaticResource AccentBrush}" FontWeight="Medium" FontSize="11" TextWrapping="Wrap"/></Border>
+                                <TextBlock Text="{Binding Title}" TextWrapping="Wrap" FontSize="19" LineHeight="26" FontWeight="SemiBold" Margin="0,5,0,0"/>
+                                <TextBlock Text="Daran erkennt man das" Style="{StaticResource ExplanationLabel}"/>
+                                <TextBlock Text="{Binding Evidence}" TextWrapping="Wrap" LineHeight="22"/>
+                                <TextBlock Text="Andere Möglichkeit" Style="{StaticResource ExplanationLabel}"/>
+                                <TextBlock Text="{Binding Alternative}" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" LineHeight="22"/>
+                                <Border Background="{StaticResource SurfaceBrush}" CornerRadius="8" Padding="14" Margin="0,20,0,0"><StackPanel>
+                                    <TextBlock Text="Wie deutlich ist das Muster?" FontSize="12" FontWeight="Medium" Foreground="{StaticResource TextBrush}" Margin="0,0,0,6" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{Binding Support}" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" LineHeight="21"/>
+                                </StackPanel></Border>
+                                <Expander Header="Wie die KI darauf kommt" Foreground="{StaticResource MutedBrush}" Margin="0,14,0,0"><TextBlock Text="{Binding LearningHint}" TextWrapping="Wrap" Margin="0,10,0,0"/></Expander>
+                            </StackPanel>
+                        </Border>
+                    </Grid></Border>
+            <Border Style="{StaticResource Card}" Margin="0,0,0,14" Visibility="{Binding HasDayObservations, Converter={StaticResource BoolToVisibility}}"><StackPanel>
+                <TextBlock Text="Weitere Entwicklungen im Tagesverlauf" Style="{StaticResource SectionTitle}"/>
+                <TextBlock Text="Diese Messbefunde ergänzen die KI – zum Beispiel langsam steigende oder länger erhöhte Werte." Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                <ItemsControl ItemsSource="{Binding DayAnalysis.Observations}"><ItemsControl.ItemTemplate><DataTemplate><StackPanel Margin="0,8,0,14">
+                    <Border Style="{StaticResource MetadataChip}" HorizontalAlignment="Left"><TextBlock Text="{Binding TimeText}" Foreground="{StaticResource AccentBrush}" FontSize="11" FontWeight="Medium"/></Border>
+                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                    <TextBlock Text="{Binding Evidence}" TextWrapping="Wrap" Margin="0,5,0,0"/>
+                    <TextBlock Text="{Binding Uncertainty}" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" Margin="0,5,0,0"/>
+                </StackPanel></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+            </StackPanel></Border>
+
+                </StackPanel></TabItem>
+                <TabItem Header="Messkurven"><StackPanel>
+            <TextBlock Text="Die Messwerte dahinter" Style="{StaticResource SectionTitle}" Margin="0,18,0,8"/>
+            <TextBlock Text="{Binding ChartSelectionText, Mode=OneWay}" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}"/>
+            <Button Content="Markierung aufheben" Command="{Binding ClearChartSelectionCommand}" Style="{StaticResource QuietButton}" HorizontalAlignment="Left" Margin="0,10,0,16"/>
+            <ItemsControl ItemsSource="{Binding DayMetrics}"><ItemsControl.ItemTemplate><DataTemplate>
+                <Border Style="{StaticResource Card}" Margin="0,0,0,16"><StackPanel>
+                    <WrapPanel><Border Background="{StaticResource SurfaceBrush}" CornerRadius="10" Padding="9" Margin="0,0,12,0"><controls:AppIcon Kind="{Binding Icon}" Foreground="{Binding Accent}" Width="20" Height="20"/></Border><TextBlock Text="{Binding Metric.Name}" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center"/><TextBlock Text="{Binding Metric.Unit}" Foreground="{StaticResource MutedBrush}" Margin="9,0,0,0" VerticalAlignment="Center"/></WrapPanel>
+                    <controls:ResearchDayChart Height="180" Margin="0,12,0,0" FeatureIndex="{Binding Metric.FeatureIndex}" Accent="{Binding Accent}" Minutes="{Binding DataContext.Project.AnalysisMinutes, RelativeSource={RelativeSource AncestorType=UserControl}}" SelectedStart="{Binding DataContext.Project.SelectedEventStart, RelativeSource={RelativeSource AncestorType=UserControl}}" SelectedEnd="{Binding DataContext.Project.SelectedEventEnd, RelativeSource={RelativeSource AncestorType=UserControl}}"/>
+                    <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Padding="0,14,0,0" Margin="0,10,0,0"><WrapPanel>
+                        <Border Style="{StaticResource MetadataChip}"><StackPanel Orientation="Horizontal"><TextBlock Text="Minimum" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,0,8,0"/><TextBlock Text="{Binding Metric.MinimumText}" FontSize="11" FontWeight="Medium"/></StackPanel></Border>
+                        <Border Style="{StaticResource MetadataChip}"><StackPanel Orientation="Horizontal"><TextBlock Text="Mittelwert" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,0,8,0"/><TextBlock Text="{Binding Metric.AverageText}" FontSize="11" FontWeight="Medium"/></StackPanel></Border>
+                        <Border Style="{StaticResource MetadataChip}"><StackPanel Orientation="Horizontal"><TextBlock Text="Maximum" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,0,8,0"/><TextBlock Text="{Binding Metric.MaximumText}" FontSize="11" FontWeight="Medium"/></StackPanel></Border>
+                    </WrapPanel></Border>
+                </StackPanel></Border>
+            </DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+            <TextBlock Text="Die Kurven und Kennzahlen verwenden gültige Minutenmittelwerte. Lücken und Aufwärmphasen bleiben frei. VOC ist ein relativer Index; Temperatur und Feuchte stammen vom SEN55 im Gerät." TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" FontSize="12" Margin="0,0,0,18"/>
+
+                </StackPanel></TabItem>
+                <TabItem Header="Daten &amp; Methode"><StackPanel>
+            <Border Style="{StaticResource Card}" Margin="0,0,0,14"><StackPanel>
+                <TextBlock Text="Datenqualität" Style="{StaticResource SectionTitle}"/>
+                <TextBlock Text="{Binding DataQualitySummary}" TextWrapping="Wrap" FontWeight="SemiBold"/>
+                <TextBlock Text="{Binding DataQualityDetails}" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" Margin="0,6,0,0"/>
+                <Expander Header="Minutenwerte als Tabelle" Foreground="{StaticResource AccentBrush}" Margin="0,14,0,0"><StackPanel Margin="0,12,0,0">
+                    <TextBlock Text="Eine Zeile pro abgeschlossener Minute. Ausgeschlossene Minuten sind gekennzeichnet und gehen nicht in die Kurven ein." TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,10"/>
+                    <DataGrid ItemsSource="{Binding MinuteRows}" Height="310" RowHeight="32" ColumnHeaderHeight="40" IsReadOnly="True" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" CanUserReorderColumns="False" EnableRowVirtualization="True" EnableColumnVirtualization="True" HeadersVisibility="Column" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="{StaticResource BorderBrush}" Background="{StaticResource CardBrush}" Foreground="{StaticResource TextBrush}" RowBackground="{StaticResource CardBrush}" AlternatingRowBackground="{StaticResource PanelBrush}" BorderBrush="{StaticResource BorderBrush}" FontSize="12" SelectionMode="Single" AutomationProperties.Name="Minutenwerte des ausgewählten Tages">
+                        <DataGrid.Resources>
+                            <Style TargetType="DataGridColumnHeader"><Setter Property="Background" Value="{StaticResource SurfaceBrush}"/><Setter Property="Foreground" Value="{StaticResource MutedBrush}"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Padding" Value="10,11"/><Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/><Setter Property="BorderThickness" Value="0,0,0,1"/></Style>
+                            <Style TargetType="DataGridCell"><Setter Property="Padding" Value="8,9"/><Setter Property="BorderThickness" Value="0"/><Style.Triggers><Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="{StaticResource SubtleBrush}"/><Setter Property="Foreground" Value="{StaticResource AccentBrush}"/></Trigger></Style.Triggers></Style>
+                        </DataGrid.Resources>
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Uhrzeit" Binding="{Binding Time, Mode=OneWay}" Width="95"/>
+                            <DataGridTextColumn Header="CO₂ · ppm" Binding="{Binding Co2, Mode=OneWay}" Width="100"/>
+                            <DataGridTextColumn Header="PM2.5 · µg/m³" Binding="{Binding Pm25, Mode=OneWay}" Width="120"/>
+                            <DataGridTextColumn Header="PM10 · µg/m³" Binding="{Binding Pm10, Mode=OneWay}" Width="115"/>
+                            <DataGridTextColumn Header="VOC · Index" Binding="{Binding Voc, Mode=OneWay}" Width="110"/>
+                            <DataGridTextColumn Header="Temperatur · °C" Binding="{Binding Temperature, Mode=OneWay}" Width="125"/>
+                            <DataGridTextColumn Header="Feuchte · %" Binding="{Binding Humidity, Mode=OneWay}" Width="105"/>
+                            <DataGridTextColumn Header="Datenqualität" Binding="{Binding Quality, Mode=OneWay}" Width="220"/>
+                            <DataGridTextColumn Header="Feste Regel" Binding="{Binding Rule, Mode=OneWay}" Width="125"/>
+                            <DataGridTextColumn Header="KI" Binding="{Binding Ai, Mode=OneWay}" Width="125"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel></Expander>
+            </StackPanel></Border>
+            <Border Style="{StaticResource Card}" Margin="0,0,0,14"><StackPanel>
+                <TextBlock Text="Vergleich: KI und feste Regel" Style="{StaticResource SectionTitle}"/>
+                <TextBlock Text="{Binding AiSimpleStatus}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                <TextBlock Text="{Binding Comparison}" TextWrapping="Wrap"/>
+                <Expander Header="So funktioniert die KI" Foreground="{StaticResource AccentBrush}" Margin="0,14,0,0"><StackPanel Margin="0,12,0,0">
+                    <TextBlock Text="1. Kennenlernen: Die KI lernt aus früheren Messungen, welche Luftwerte an deinem Messplatz üblich sind." TextWrapping="Wrap" Margin="0,0,0,8"/>
+                    <TextBlock Text="2. Vergleichen: Sie prüft neue Werte und Veränderungen über 1, 5 und 15 Minuten. Passt das zum bisherigen Alltag?" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                    <TextBlock Text="3. Erklären: Die App betrachtet mehrere Sensoren zusammen und schlägt mögliche Abläufe vor – mit Messhinweisen und einer Alternative." TextWrapping="Wrap" Margin="0,0,0,10"/>
+                    <TextBlock Text="Beispiel: Wenn CO₂ fällt und sich gleichzeitig die Temperatur ändert, könnte ein Fenster geöffnet worden sein. Eine Tür oder Lüftungsanlage kann ähnlich wirken. Eine Person oder Tätigkeit ist durch diese Muster nicht bestätigt." TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,10"/>
+                    <TextBlock Text="Die KI lernt täglich aus bis zu sieben vergangenen Tagen. Das heutige Modell bleibt heute fest. Alles läuft lokal auf deinem Laptop. Mehr Daten garantieren keine bessere Erkennung." TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}"/>
+                </StackPanel></Expander>
+                <Expander Header="Methodendetails für das Praxisprojekt" Foreground="{StaticResource MutedBrush}" Margin="0,10,0,0"><StackPanel Margin="0,12,0,0">
+                    <TextBlock Text="{Binding Summary}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                    <TextBlock Text="{Binding ModelStatus}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                    <TextBlock Text="{Binding AiEvidence}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                    <TextBlock Text="Zwei lokale Lernverfahren: Isolation Forest für Verläufe und ein Nachbarschaftsmodell für Raumzustände. Die feste Regel prüft grosse Änderungen zur vorherigen Minute. Verglichen werden nur Minuten, die beide Verfahren beurteilen konnten. Ohne unabhängig bestätigte Ereignisse lässt sich keine Trefferquote bestimmen." TextWrapping="Wrap"/>
+                    <TextBlock Text="Demo, fehlende Messwerte und die 15-minütige Aufwärmphase nach Start oder längeren Lücken sind ausgeschlossen. Ein KI-Hinweis ist keine Gesundheitswarnung. NOx bleibt in den Rohdaten, wird in diesem Vergleich aber nicht ausgewertet." TextWrapping="Wrap" Margin="0,10,0,0"/>
+                </StackPanel></Expander>
+            </StackPanel></Border>
+            <Border Style="{StaticResource Card}"><StackPanel>
+                <Expander Header="Standort und Messreihe" Foreground="{StaticResource TextBrush}"><StackPanel Margin="0,12,0,0">
+                    <TextBlock Text="{Binding SeriesStatus}" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}"/>
+                    <TextBlock Text="Bei einem dauerhaften Standortwechsel kannst du eine eigene Messreihe beginnen. Frühere Messungen bleiben erhalten." TextWrapping="Wrap" Margin="0,10,0,10"/>
+                    <WrapPanel><TextBox Text="{Binding NewSeriesName, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding CanEditSeries}" Width="260" MaxLength="100" Margin="0,0,10,8" AutomationProperties.Name="Name des neuen Standorts"/><Button Content="Neue Messreihe starten" Command="{Binding StartSeriesCommand}" Margin="0,0,0,8"/></WrapPanel>
+                </StackPanel></Expander>
+                <Expander Header="Bericht zum Weitergeben und Dateien" Foreground="{StaticResource TextBrush}" Margin="0,14,0,0"><StackPanel Margin="0,12,0,0">
+                    <TextBlock Text="Die Auswertung steht vollständig hier in der App. Zusätzlich wird eine HTML-Kopie mit CSV- und Methoden-Dateien gespeichert." TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,12"/>
+                    <WrapPanel><Button Command="{Binding OpenReportCommand}" Margin="0,0,8,8" AutomationProperties.Name="Optionale HTML-Kopie öffnen"><StackPanel Orientation="Horizontal"><controls:AppIcon Kind="report" Width="16" Height="16" Margin="0,0,8,0"/><TextBlock Text="HTML-Kopie öffnen"/></StackPanel></Button><Button Content="Berichtsordner" Command="{Binding OpenFolderCommand}" Margin="0,0,0,8"/></WrapPanel>
+                    <TextBlock Text="{Binding ReportDirectory}" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" FontSize="11"/>
+                </StackPanel></Expander>
+            </StackPanel></Border>
+                </StackPanel></TabItem>
+            </TabControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
+

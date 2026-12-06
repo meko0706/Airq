@@ -1,0 +1,124 @@
+﻿AIRQ LIVE 1.3.2 – RAUM-KI UND KI-TAGESDEUTUNG
+Stand: 28.10.2026
+
+SO BENUTZT DU SIE
+1. AirQ wie bisher mit START-AIRQ-LIVE.cmd öffnen.
+2. Unter Praxisprojekt die Messreihe und den gewünschten Tag auswählen.
+3. Links Raum-KI wählen oder auf Die Raum-KI fragen klicken.
+4. Eine Beispielfrage anklicken oder eine eigene Frage schreiben, etwa:
+   - Was war heute los?
+   - Wann wurde vermutlich gelüftet?
+   - Was könnte zwischen 16:00 und 17:00 Uhr passiert sein?
+   - Wie entwickelten sich die CO₂-Werte am Abend?
+   - Was fällt im Vergleich zu den vergangenen Tagen auf?
+5. Rückfragen sind im selben Gespräch möglich. Ein Wechsel von Tag oder
+   Messreihe beginnt ein neues Gespräch, damit Daten nicht vermischt werden.
+
+Beim ersten Auftrag wird das Modell in den Arbeitsspeicher geladen. Die
+Antwort erscheint während des Schreibens; Abbrechen beendet die Anfrage.
+Die Messung läuft währenddessen weiter. Ohne gültige, abgeschlossene
+Messminuten wird keine Tagesdeutung gestartet. Die Berechnung kann je nach
+Datenumfang und Auslastung unterschiedlich lange dauern.
+
+KI-TAGESDEUTUNG DIREKT IM PRAXISPROJEKT
+1. Im Praxisprojekt Messreihe und Tag auswählen.
+2. In der Karte KI-Tagesdeutung auf Lokal auswerten klicken.
+3. Die KI erklärt den gemessenen Verlauf in bis zu drei
+   zeitlich geordneten Phasen: echte Uhrzeiten, Messhinweise, mögliche
+   Alltagserklärung und eine andere Möglichkeit. Bei wenigen oder ruhigen
+   Daten werden keine zusätzlichen Ereignisse erfunden.
+4. Die Messgrundlage steht vor dem Text. Unter Modell und Erstellungszeit
+   kannst du die weiteren Angaben aufklappen. Text mit der Maus markieren
+   und mit Strg+C kopieren.
+   Treffen neue Messungen ein, behält die sichtbare Deutung ihren angegebenen
+   Stand. Aktualisieren deutet die geänderte Messgrundlage auf deinen Wunsch.
+
+Die App setzt die Zeiten und Messwerte aus festen Messbelegen ein. Das
+Sprachmodell ergänzt mögliche Erklärungen und Alternativen. Antworten mit
+zusätzlichen Zahlen oder nicht zuordenbaren Abschnitten werden verworfen;
+die Berechnung lässt sich danach erneut starten. Die Tagesdeutung erscheint
+erst nach vollständiger Prüfung als fertiger Text.
+
+Eine neue Deutung startet nur über den Knopf. Beim Öffnen eines Tages darf
+die App eine bereits gespeicherte passende Deutung laden; das startet keine
+neue Modellberechnung. Die laufende Messung und die automatischen
+zahlenbasierten Tagesberichte lösen ebenfalls keine neue Sprachmodell-
+Deutung aus. Eine unveränderte Messgrundlage verwendet das gespeicherte
+Ergebnis erneut. Die lokale Ablage liegt im gewählten Datenordner unter:
+Praxisprojekt\ki-auswertungen
+Sie enthält den fertigen Text und seine Zuordnung. Eine Teilantwort oder
+abgebrochene Berechnung wird nicht als fertige Tagesdeutung gespeichert.
+
+FÜR DEINE DOKUMENTATION
+In der Raum-KI unter Aktionen ··· auf Als HTML speichern klicken. Das
+erzeugt eine lesbare, druckbare Gesprächsdatei unter:
+Dokumente\AirQ\Auswertungen
+Jede Antwort enthält den zugehörigen Tag, die Messreihe und ihren Datenstand.
+Bericht öffnen öffnet diese Datei. Antwort kopieren kopiert den letzten
+Antworttext. Die KI-Tagesdeutung liest du direkt im Praxisprojekt; die
+bisherige HTML-Kopie des zahlenbasierten Tagesberichts bleibt verfügbar.
+
+WAS SICH AN DER KI GEÄNDERT HAT
+Die Raum-KI verwendet ein echtes, vortrainiertes Sprachmodell:
+Qwen3.5-4B in einer platzsparenden Q4_K_M-Ausführung.
+Es formuliert Antworten und Rückfragen frei anhand einer kompakten Übersicht
+deiner gültigen Messwerte. Es kann mögliche Alltagsszenarien wie Lüften,
+veränderte Belegung oder eine zusätzliche Partikel-/VOC-Quelle vorschlagen.
+Auch dieses kleine Sprachmodell kann Messverläufe falsch zusammenfassen.
+Gleiche wichtige Aussagen mit den Diagrammen und Messwerten ab.
+Eine plausible Erklärung bleibt eine Vermutung. Die Messdaten zeigen weder
+bestimmte Personen noch sicher, welche Tätigkeit stattgefunden hat.
+
+Das bisherige Lernverfahren für ungewöhnliche Messmuster bleibt bestehen.
+Dieses Verfahren lernt täglich aus vorigen Tagen derselben Messreihe.
+Das Sprachmodell selbst wird nicht mit deinen Messdaten nachtrainiert.
+Bei Fragen nach vergangenen Tagen erhält es zusätzlich Tagesübersichten
+von bis zu sieben vorangegangenen Tagen derselben Messreihe.
+
+DATENQUALITÄT
+Aufwärmphase, Demo, Messlücken und unvollständige Minuten dienen nicht als
+Grundlage für Ereignisse. Bestimmte eindeutig verdächtige einzelne
+Ziffernausreißer werden in der Auswertung ausgeschlossen; gespeicherte
+Rohdateien werden nicht verändert. Neue Berichte/Modelle tragen eine neue
+Versionskennung. Vorige Berichtsversionen bleiben im Archiv erhalten.
+
+LOKAL UND OFFLINE
+Die KI läuft auf diesem Laptop. Fragen und Messwerte werden nicht an einen
+Online-KI-Dienst geschickt. Die App spricht nur mit ihrer lokalen Laufzeit
+auf 127.0.0.1. Das Modell wird erst für eine Frage oder Tagesdeutung geladen und
+nach fünf Minuten ohne Anfrage automatisch entladen. Modell entladen gibt
+den Arbeitsspeicher auch sofort frei.
+
+Modell und Laufzeit liegen unter:
+%LOCALAPPDATA%\AirQLive\KI
+Auf diesem Laptop sind sie bereits installiert. Wenn du die App auf einen
+anderen Laptop kopierst, dort KI-EINRICHTEN.cmd starten. Dafür sind einmalig
+Internet nötig. Die Modelldatei umfasst ungefähr 2,74 GB; die Laufzeit kommt
+hinzu. Ein Online-KI-Konto ist unnötig.
+Empfohlen: Windows x64 und 16 GB Arbeitsspeicher.
+
+Falls die KI nicht startet: Erneut prüfen anklicken und die konkrete Meldung
+lesen. Fehlen Dateien, KI-EINRICHTEN.cmd ausführen. Die normale Messung ist
+auch ohne Sprachmodell verfügbar.
+
+KOMPONENTEN UND LIZENZEN
+Qwen3.5-4B, Qwen, Apache License 2.0:
+https://huggingface.co/Qwen/Qwen3.5-4B
+GGUF-Q4_K_M-Quantisierung durch Unsloth:
+https://huggingface.co/unsloth/Qwen3.5-4B-GGUF
+Fixierter GGUF-Stand: e87f176479d0855a907a41277aca2f8ee7a09523
+Datei: Qwen3.5-4B-Q4_K_M.gguf
+Grösse: 2.740.937.888 Bytes
+SHA-256:
+00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4
+llama.cpp b11371, MIT-Lizenz:
+https://github.com/ggml-org/llama.cpp/releases/tag/b11371
+Das Einrichtungsskript prüft die SHA-256-Prüfsummen beider Downloads.
+Zusätzliche Lizenzhinweise der Laufzeit liegen im runtime-Ordner.
+
+SICHERUNG
+Die vorherige installierte App bleibt im Paketordner unter
+Sicherung-vor-Raum-KI-20261003 erhalten.
+Die Firmware wurde für diese Erweiterung nicht neu geflasht.
+Die frühere Raum-KI 1.1 vom 03.10.2026 verwendete Qwen3-4B-Instruct-2507;
+die Angaben zum aktuellen Modell oben gelten für App-Version 1.3.0.

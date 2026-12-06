@@ -1,0 +1,112 @@
+<UserControl x:Class="AirQLive.Views.DashboardView"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:controls="clr-namespace:AirQLive.Controls" Foreground="{StaticResource TextBrush}">
+ <UserControl.Resources>
+  <Style x:Key="SegmentButton" TargetType="Button" BasedOn="{StaticResource QuietButton}">
+   <Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="Transparent"/>
+   <Setter Property="Padding" Value="11,6"/><Setter Property="MinHeight" Value="32"/><Setter Property="Margin" Value="1"/>
+   <Setter Property="FontSize" Value="12"/><Setter Property="FontWeight" Value="Medium"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border x:Name="Segment" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="6" Padding="{TemplateBinding Padding}">
+     <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Segment" Property="Opacity" Value="0.75"/></Trigger>
+     <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Segment" Property="BorderBrush" Value="{StaticResource AccentBrush}"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="TodayRangeButton" TargetType="Button" BasedOn="{StaticResource SegmentButton}">
+   <Style.Triggers><DataTrigger Binding="{Binding IsTodayChart}" Value="True"><Setter Property="Background" Value="{StaticResource HoverBrush}"/><Setter Property="Foreground" Value="{StaticResource TextBrush}"/></DataTrigger></Style.Triggers>
+  </Style>
+  <Style x:Key="HourRangeButton" TargetType="Button" BasedOn="{StaticResource SegmentButton}">
+   <Style.Triggers><MultiDataTrigger><MultiDataTrigger.Conditions><Condition Binding="{Binding ChartMinutes}" Value="60"/><Condition Binding="{Binding IsTodayChart}" Value="False"/></MultiDataTrigger.Conditions><Setter Property="Background" Value="{StaticResource HoverBrush}"/><Setter Property="Foreground" Value="{StaticResource TextBrush}"/></MultiDataTrigger></Style.Triggers>
+  </Style>
+ </UserControl.Resources>
+ <ScrollViewer x:Name="DashboardScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+  <StackPanel Margin="28,25,28,30">
+   <Grid Margin="5,0,5,20">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+    <StackPanel Margin="0,0,18,0">
+     <TextBlock Text="Übersicht" Style="{StaticResource PageTitle}" Margin="0"/>
+     <TextBlock Text="Aktuelle Raumluft und ihre Veränderungen." Style="{StaticResource PageSubtitle}" TextWrapping="Wrap" Margin="0,7,0,0"/>
+    </StackPanel>
+    <Button Grid.Column="1" Command="{Binding ShowProjectCommand}" Style="{StaticResource PrimaryButton}" VerticalAlignment="Center" Padding="14,9" MinHeight="38" AutomationProperties.Name="Zur Tagesauswertung" ToolTip="Die Tagesauswertung im Praxisprojekt öffnen">
+     <StackPanel Orientation="Horizontal"><controls:AppIcon Kind="report" Width="16" Height="16" Foreground="White" Margin="0,0,8,0"/><TextBlock Text="Auswertung öffnen" FontSize="13" FontWeight="SemiBold"/></StackPanel>
+    </Button>
+   </Grid>
+   <Grid Margin="5,0,5,8">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+    <TextBlock Text="Luftqualität" Style="{StaticResource SectionHeading}" Margin="0"/>
+    <TextBlock Grid.Column="1" Text="Aktuelle Messwerte" Foreground="{StaticResource MutedBrush}" FontSize="12" VerticalAlignment="Center"/>
+   </Grid>
+   <WrapPanel x:Name="AirCards" Width="{Binding ActualWidth, ElementName=DashboardScroll, Converter={StaticResource InsetWidth}, ConverterParameter=70}">
+    <controls:SensorCard DataContext="{Binding SensorCards[0]}" Width="{Binding ActualWidth, ElementName=AirCards, Converter={StaticResource ResponsiveCardWidth}, ConverterParameter=Pairs}" Height="164"/>
+    <controls:SensorCard DataContext="{Binding SensorCards[1]}" Width="{Binding ActualWidth, ElementName=AirCards, Converter={StaticResource ResponsiveCardWidth}, ConverterParameter=Pairs}" Height="164"/>
+    <controls:SensorCard DataContext="{Binding SensorCards[2]}" Width="{Binding ActualWidth, ElementName=AirCards, Converter={StaticResource ResponsiveCardWidth}, ConverterParameter=Pairs}" Height="164"/>
+    <controls:SensorCard DataContext="{Binding SensorCards[3]}" Width="{Binding ActualWidth, ElementName=AirCards, Converter={StaticResource ResponsiveCardWidth}, ConverterParameter=Pairs}" Height="164"/>
+   </WrapPanel>
+   <Grid Margin="6,11,6,23">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+    <controls:AppIcon Kind="save" Width="14" Height="14" Foreground="{StaticResource MutedBrush}" Margin="0,0,8,0" VerticalAlignment="Top"/>
+    <TextBlock Grid.Column="1" Text="{Binding RecordingSummary}" Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap"/>
+   </Grid>
+   <Border Style="{StaticResource Card}" Margin="5,0,5,25" Padding="20">
+    <StackPanel>
+     <Grid Margin="0,0,0,16">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <StackPanel Margin="0,0,12,0">
+       <TextBlock Text="Messverlauf" Style="{StaticResource SectionHeading}" Margin="0"/>
+       <TextBlock Text="Messwerte im gewählten Zeitraum." Foreground="{StaticResource MutedBrush}" FontSize="12" Margin="0,5,0,0" TextWrapping="Wrap"/>
+      </StackPanel>
+      <TextBlock Grid.Column="1" Text="{Binding ChartRangeLabel}" FontSize="12" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Top" Margin="0,3,0,0"/>
+     </Grid>
+     <WrapPanel Margin="0,0,0,7">
+      <ComboBox ItemsSource="{Binding Metrics}" SelectedItem="{Binding SelectedMetric}" Width="195" Margin="0,0,12,8" ToolTip="Messwert im Diagramm auswählen" AutomationProperties.Name="Messwert im Live-Diagramm"/>
+      <Border Background="{StaticResource InputBrush}" CornerRadius="8" Padding="2" Margin="0,0,12,8">
+       <StackPanel Orientation="Horizontal">
+        <Button Content="Heute · ab 00:00" Command="{Binding RangeTodayCommand}" Style="{StaticResource TodayRangeButton}" ToolTip="Gespeicherte und aktuelle Messungen seit Mitternacht"/>
+        <Button Content="60 Min." Command="{Binding Range60Command}" Style="{StaticResource HourRangeButton}" ToolTip="Die letzten 60 Minuten anzeigen"/>
+       </StackPanel>
+      </Border>
+      <Button Command="{Binding ToggleChartPauseCommand}" Style="{StaticResource QuietButton}" Padding="10,6" MinHeight="32" Margin="0,0,8,8" ToolTip="Nur die Diagrammanzeige anhalten. Messung und Speicherung laufen weiter." AutomationProperties.Name="Live-Diagramm anhalten oder fortsetzen">
+       <StackPanel Orientation="Horizontal">
+        <controls:AppIcon Width="14" Height="14" Margin="0,0,6,0"><controls:AppIcon.Style><Style TargetType="controls:AppIcon"><Setter Property="Kind" Value="pause"/><Style.Triggers><DataTrigger Binding="{Binding ChartPaused}" Value="True"><Setter Property="Kind" Value="play"/></DataTrigger></Style.Triggers></Style></controls:AppIcon.Style></controls:AppIcon>
+        <TextBlock FontSize="12" VerticalAlignment="Center"><TextBlock.Style><Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}"><Setter Property="Text" Value="Anhalten"/><Style.Triggers><DataTrigger Binding="{Binding ChartPaused}" Value="True"><Setter Property="Text" Value="Fortsetzen"/></DataTrigger></Style.Triggers></Style></TextBlock.Style></TextBlock>
+       </StackPanel>
+      </Button>
+      <Button Content="Vergleichen" Command="{Binding ShowChartsCommand}" Style="{StaticResource QuietButton}" Padding="10,6" MinHeight="32" FontSize="12" Margin="0,0,0,8"/>
+     </WrapPanel>
+     <TextBlock Text="{Binding ChartHistoryStatus, Mode=OneWay}" Visibility="{Binding IsTodayChart, Converter={StaticResource BoolToVisibility}}" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" FontSize="12" Margin="0,0,0,10"/>
+     <Border Background="{StaticResource PanelBrush}" CornerRadius="9" Padding="8,8,8,0">
+      <controls:TimelineChart Height="246" Points="{Binding ChartPoints}" Accent="{Binding ChartAccent}" Unit="{Binding ChartUnit}" RangeStart="{Binding ChartRangeStart, Mode=OneWay}" RangeEnd="{Binding ChartRangeEnd, Mode=OneWay}"/>
+     </Border>
+    </StackPanel>
+   </Border>
+   <Grid Margin="5,0,5,8">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+    <TextBlock Text="Raumklima" Style="{StaticResource SectionHeading}" Margin="0"/>
+    <TextBlock Grid.Column="1" Text="Temperatur &amp; Feuchte" Foreground="{StaticResource MutedBrush}" FontSize="12" VerticalAlignment="Center"/>
+   </Grid>
+   <WrapPanel x:Name="ClimateCards" Width="{Binding ActualWidth, ElementName=DashboardScroll, Converter={StaticResource InsetWidth}, ConverterParameter=70}">
+    <controls:SensorCard DataContext="{Binding SensorCards[4]}" Width="{Binding ActualWidth, ElementName=ClimateCards, Converter={StaticResource ResponsiveCardWidth}, ConverterParameter=Pairs}" Height="164"/>
+    <controls:SensorCard DataContext="{Binding SensorCards[5]}" Width="{Binding ActualWidth, ElementName=ClimateCards, Converter={StaticResource ResponsiveCardWidth}, ConverterParameter=Pairs}" Height="164"/>
+    <controls:SensorCard DataContext="{Binding SensorCards[6]}" Width="{Binding ActualWidth, ElementName=ClimateCards, Converter={StaticResource ResponsiveCardWidth}, ConverterParameter=Pairs}" Height="164"/>
+    <controls:SensorCard DataContext="{Binding SensorCards[7]}" Width="{Binding ActualWidth, ElementName=ClimateCards, Converter={StaticResource ResponsiveCardWidth}, ConverterParameter=Pairs}" Height="164"/>
+   </WrapPanel>
+   <TextBlock Text="Beide Sensoren sitzen im Gerät. Temperatur und Feuchte sind noch nicht mit einem Referenzgerät abgeglichen." Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" Margin="5,12,5,25"/>
+   <Border Style="{StaticResource Card}" Padding="17,12" Margin="5,0,5,0">
+    <Expander Header="Feinstaub · alle Partikelgrössen" IsExpanded="False">
+     <StackPanel Margin="0,15,0,0">
+      <TextBlock Text="Vier Partikelgrössen, direkt vom SEN55 gemessen." Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" Margin="5,0,0,10"/>
+      <ItemsControl ItemsSource="{Binding PmCards}" Width="{Binding ActualWidth, ElementName=DashboardScroll, Converter={StaticResource InsetWidth}, ConverterParameter=108}">
+       <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+       <ItemsControl.ItemTemplate><DataTemplate><controls:SensorCard Width="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource ResponsiveCardWidth}}" Height="164"/></DataTemplate></ItemsControl.ItemTemplate>
+      </ItemsControl>
+     </StackPanel>
+    </Expander>
+   </Border>
+  </StackPanel>
+ </ScrollViewer>
+</UserControl>

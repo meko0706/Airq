@@ -1,0 +1,31 @@
+AirQ Live – Reparatur auf dem Laptop
+23.09.2026
+
+Die reparierte App liegt im vorhandenen Desktop-Ordner AirQ-Live-Laptop-Paket-0.3.3.
+Start wie bisher über START-AIRQ-LIVE.cmd.
+
+Befund
+Die ursprüngliche App lief ohne sichtbares Fenster. COM3 ist auf diesem Laptop ein Bluetooth-Anschluss. Der Quellcode öffnete diesen Anschluss beim Start synchron auf dem Oberflächen-Thread. Beim Start mit --no-connect erschien das Fenster sofort. Das ursprüngliche Fenster ragte außerdem über die verfügbare Bildschirmfläche hinaus.
+
+Änderungen
+- Bluetooth-COM-Anschlüsse werden bei der Gerätesuche ausgeschlossen.
+- Kein fest voreingestellter COM3 mehr; ein einzelner geeigneter Anschluss wird automatisch ausgewählt, bei mehreren erfolgt die Auswahl in den Einstellungen.
+- Der Verbindungsaufbau läuft im Hintergrund; nach acht Sekunden wird die Wartezeit beendet. Späte Treiberantworten werden aufgeräumt und überlappende Versuche verhindert.
+- Das Startfenster passt sich an die verfügbare Bildschirmfläche an.
+- Einstellungen zeigen einen verständlichen Hinweis, wenn kein Gerät gefunden wird.
+- Der vorhandene CSV-Test wurde korrigiert: Er las die Datei des heutigen Tages statt der Datei zum Datum seiner festen Testmessungen.
+- Quellcode, ausführbare App, Starthinweise und SHA256-Prüfsumme wurden aktualisiert.
+
+Prüfung
+- Erstellung der App: erfolgreich, 0 Warnungen, 0 Fehler.
+- Vorhandene Funktionstests: 13 bestanden, 0 fehlgeschlagen.
+- Zusätzlicher Test auf dem Laptop: alle vier Bluetooth-Ports ausgeschlossen; ConnectAsync kehrt sofort zum aufrufenden Thread zurück; Aufräumen nach dem Verbindungsversuch erfolgreich.
+- Der Treiber antwortete beim Zusatztest schnell. Der Acht-Sekunden-Zeitablauf wurde daher nicht durch einen real hängenden Treiber getestet.
+- Normale START-AIRQ-LIVE.cmd ohne --no-connect gestartet: Fenster sichtbar, Titelzeile und Fensterbedienung auf dem Bildschirm.
+- Einstellungen über die Oberfläche geöffnet: bedienbar, Baudrate 115200, Hinweis auf fehlendes USB-Gerät sichtbar.
+
+Noch nicht geprüft
+Echte Sensormessungen, da Windows zum Prüfzeitpunkt nur vier Bluetooth-COM-Anschlüsse und kein angeschlossenes AirQ-USB-Gerät meldete. Das Gerät mit einem USB-Datenkabel verbinden. Falls erforderlich Einstellungen > NEU SUCHEN > passenden COM-Port wählen > VERBINDEN.
+
+Sicherung
+Die ursprüngliche App, der ursprüngliche Quellcode und die Einstellungen liegen im Paket-Unterordner Sicherung-vor-Laptop-Reparatur-20260923-080305.

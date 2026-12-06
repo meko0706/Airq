@@ -1,0 +1,10 @@
+Tatsächliche Ausgabe von COM3, 115200 Baud, nach dem Flashen von 0.3.2-desktop-pm am 2026-09-22:
+
+[ 47525][I][AirQUserDemo.ino:510] mainApp(): Sensor status: SCD40=fresh SEN55=fresh
+[ 47525][I][AirQUserDemo.ino:513] mainApp(): SCD40: CO2=854 ppm, temperature=33.66 C, humidity=31.06 %
+[ 47533][I][AirQUserDemo.ino:522] mainApp(): SEN55: PM1.0=7.40 ug/m3, PM2.5=9.20 ug/m3, PM4.0=10.50 ug/m3, PM10=11.00 ug/m3, VOC=0.00, NOx=0.00
+[ 57547][I][AirQUserDemo.ino:510] mainApp(): Sensor status: SCD40=fresh SEN55=fresh
+[ 57548][I][AirQUserDemo.ino:513] mainApp(): SCD40: CO2=854 ppm, temperature=33.33 C, humidity=31.53 %
+[ 57553][I][AirQUserDemo.ino:522] mainApp(): SEN55: PM1.0=7.50 ug/m3, PM2.5=9.30 ug/m3, PM4.0=10.60 ug/m3, PM10=11.10 ug/m3, VOC=13.00, NOx=0.00
+
+Die USB-Verbindung löste davor einen USB_UART_CHIP_RESET aus. Die Desktop-App behandelt die Bootausgabe als Diagnosezeilen und nimmt danach die Messwerte normal an.

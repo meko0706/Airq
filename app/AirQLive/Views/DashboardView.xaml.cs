@@ -1,0 +1,3 @@
+using System.Windows.Controls;
+namespace AirQLive.Views;
+public partial class DashboardView : System.Windows.Controls.UserControl { public DashboardView() => InitializeComponent(); }
